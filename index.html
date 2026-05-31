@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Australia's Visitor Economy</title>
+
+  <!-- Vega-Lite libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="page">
+
+    <!-- Hero section -->
+    <section class="hero hero-grid">
+  <div>
+    <p class="eyebrow">FIT2179 Data Visualisation 2</p>
+    <h1>Australia's Visitor Economy</h1>
+    <p class="subtitle">
+      Where visitors go, who comes, and where the money flows.
+    </p>
+  </div>
+
+  <div class="hero-note">
+    <p class="hero-note-label">Story focus</p>
+    <p>
+      Australia's tourism recovery is not only about visitor numbers. The data also
+      shows uneven geography, different source markets, and different levels of visitor value.
+    </p>
+  </div>
+</section>
+
+    <!-- Section 1 -->
+    <section class="section">
+      <div class="section-heading">
+        <p class="section-number">01</p>
+        <h2>Australia is back on the travel map</h2>
+        <p>
+        International tourism is returning to Australia, but recovery is not only about
+        the number of visitors. Spending and visitor nights show how tourism contributes
+        to the wider visitor economy.
+        </p>
+      </div>
+
+      <!-- KPI cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <p class="kpi-label">International visitors</p>
+          <p class="kpi-value">8.27M</p>
+          <p class="kpi-note">Year ending Dec 2025</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="kpi-label">Visitor spending</p>
+          <p class="kpi-value">$39.19B</p>
+          <p class="kpi-note">Total trip spend</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="kpi-label">Visitor nights</p>
+          <p class="kpi-value">312.68M</p>
+          <p class="kpi-note">Total nights stayed</p>
+        </div>
+      </div>
+
+      <!-- Chart 1 -->
+      <div class="chart-block">
+        <h3>Monthly international visitor arrivals</h3>
+        <p class="chart-intro">
+          Monthly arrivals show the sharp fall in international travel during 2020 and the
+          gradual return of visitors after borders reopened.
+        </p>
+        <div id="monthly_arrivals_chart"></div>
+      </div>
+
+      <!-- Chart 2 -->
+      <div class="chart-block">
+        <h3>Recovery compared with 2019</h3>
+        <p class="chart-intro">
+          Using 2019 as a baseline makes the recovery easier to compare across time.
+          Values above 100 indicate months above the 2019 monthly average.
+        </p>
+        <div id="indexed_recovery_chart"></div>
+      </div>
+
+    </section>
+
+<!-- Section 2 -->
+<section class="section">
+
+  <div class="section-heading">
+    <p class="section-number">02</p>
+    <h2>Where do visitors go?</h2>
+    <p>
+      International visitors are not spread evenly across Australia. New South Wales,
+      Victoria and Queensland attract the largest number of trips, while smaller states
+      and territories still play important roles in the wider visitor economy.
+    </p>
+  </div>
+
+  <div class="insight-card">
+    <p>
+      <span>Visitor demand is concentrated:</span> New South Wales, Victoria and Queensland
+      account for most international visitor trips.
+    </p>
+  </div>
+
+  <div class="chart-block">
+    <h3>International visitor trips by state and territory</h3>
+    <p class="chart-intro">
+      The map shows where international visitors travelled in the year ending December
+      2025. Darker areas represent more international visitor trips.
+    </p>
+    <div id="visitor_state_map"></div>
+  </div>
+
+  <div class="chart-block">
+    <h3>Most visited states and territories</h3>
+    <p class="chart-intro">
+      The ranking makes the geographic pattern easier to compare. New South Wales
+      receives the most international visitor trips, followed by Victoria and Queensland.
+    </p>
+    <div id="visitor_state_bar"></div>
+  </div>
+
+  <div class="chart-block">
+  <h3>Gateway cities dominate international visitor nights</h3>
+  <p class="chart-intro">
+    Sydney and Melbourne stand out as the largest tourism regions by visitor nights.
+    Colour separates gateway cities from coastal and regional destinations, showing
+    that international tourism is still strongly centred on major city regions.
+  </p>
+  <div id="top_regions_dot"></div>
+</div>
+
+</section>
+
+<!-- Section 3 -->
+<section class="section">
+  <div class="section-heading">
+    <p class="section-number">03</p>
+    <h2>Where does the money flow?</h2>
+    <p>
+      Visitor numbers tell only one part of the story. Spending shows the economic
+      value of tourism, and some states generate more value from each visitor than others.
+    </p>
+  </div>
+
+  <div class="insight-card">
+  <p>
+    <span>Volume and value are different:</span> South Australia attracts fewer visitors,
+    but records the highest average spend per international visitor.
+  </p>
+</div>
+
+  <div class="chart-block">
+    <h3>Average spend per international visitor by state</h3>
+    <p class="chart-intro">
+      Instead of showing total spending, this map highlights value per trip. South Australia
+      and New South Wales stand out because each international visitor generates higher
+      average spending.
+    </p>
+    <div id="spend_state_map"></div>
+  </div>
+
+  <div class="chart-block">
+    <h3>More visitors usually means more spending</h3>
+    <p class="chart-intro">
+      States with more international visitor trips tend to receive more spending.
+      Bubble size shows visitor nights. Smaller territories can be explored by hovering over the bubbles.
+    </p>
+    <div id="visitors_spend_scatter"></div>
+  </div>
+
+  <div class="chart-block">
+    <h3>South Australia leads in average spend per visitor</h3>
+    <p class="chart-intro">
+      Although South Australia attracts fewer international visitors than the eastern states,
+      each visitor generates the highest average spending. This suggests that visitor value
+      is not always the same as visitor volume.
+    </p>
+    <div id="spend_per_trip_bar"></div>
+  </div>
+</section>
+
+<!-- Section 4 -->
+<section class="section">
+  <div class="section-heading">
+    <p class="section-number">04</p>
+    <h2>Who is visiting Australia?</h2>
+    <p>
+      Australia's international visitors come from both nearby markets and long-haul
+      destinations. New Zealand is the largest source by visitor trips, while China,
+      the United Kingdom, the United States and India are also major contributors.
+    </p>
+  </div>
+
+  <div class="insight-card">
+  <p>
+    <span>Source markets behave differently:</span> New Zealand brings the most visitors,
+    while China stands out as a high-value market.
+  </p>
+</div>
+
+  <div class="chart-block">
+    <h3>International visitor flows into Australia</h3>
+    <p class="chart-intro">
+      Instead of showing isolated bubbles, this map uses flow lines to highlight where
+      major international visitors come from. Thicker lines represent larger visitor
+      flows into Australia in the year ending December 2025.
+    </p>
+    <div id="source_country_map"></div>
+  </div>
+
+  <div class="chart-block">
+    <h3>Visitor volume and visitor value tell different stories</h3>
+    <p class="chart-intro">
+      China stands out as a high-value market, combining a large number of visitors with
+      much higher average spending per trip. New Zealand brings the most visitors, but
+      its average spend per trip is lower.
+    </p>
+    <div id="source_country_bubble"></div>
+  </div>
+
+  <div class="chart-block">
+    <h3>High-volume markets are not always high-value markets</h3>
+    <p class="chart-intro">
+      This chart compares each market's ranking by visitor volume with its ranking by
+      average spend per trip. Countries near the top on the left bring higher-value visitors,
+      while countries near the top on the right bring more visitors overall.
+    </p>
+    <div id="source_country_rank_shift"></div>
+  </div>
+
+  <!-- Section 5 -->
+<section class="section">
+  <div class="section-heading">
+    <p class="section-number">05</p>
+    <h2>When do visitors travel?</h2>
+    <p>
+      Tourism is also shaped by timing. Visitor arrivals change across months, and
+      different source countries show different travel patterns throughout the year.
+    </p>
+  </div>
+
+  <div class="insight-card">
+  <p>
+    <span>Timing matters:</span> visitor arrivals vary across both months and source countries.
+  </p>
+</div>
+
+  <div class="chart-block">
+    <h3>Seasonal patterns differ by source country</h3>
+    <p class="chart-intro">
+      This heatmap shows monthly visitor arrivals in 2025. Darker cells indicate stronger
+      visitor flows from each source country in that month.
+    </p>
+    <div id="monthly_country_heatmap"></div>
+  </div>
+
+  <div class="chart-block">
+    <h3>Major source markets recovered at different speeds</h3>
+    <p class="chart-intro">
+      Small multiple line charts show how major source markets recovered after 2019.
+      Each country is shown separately, making the trends easier to compare.
+    </p>
+    <div id="country_recovery_small_multiples"></div>
+  </div>
+
+
+</section>
+  <footer class="site-footer">
+  <div class="footer-grid">
+
+    <div>
+      <h3>Australia's Visitor Economy</h3>
+      <p>
+        This visualisation explores how international visitors are returning to Australia,
+        where they travel, where they come from, and how visitor spending differs across
+        states and source markets.
+      </p>
+    </div>
+
+    <div>
+      <h4>Data sources</h4>
+      <p>
+        Tourism Research Australia, International Visitor Survey, year ending December 2025.
+      </p>
+      <p>
+        Australian Bureau of Statistics, Overseas Arrivals and Departures, monthly visitor arrivals.
+      </p>
+      <p>
+        Geographic boundaries use publicly available Australia and world map files.
+      </p>
+    </div>
+
+    <div>
+      <h4>References</h4>
+
+      <p>
+        <a href="https://www.tra.gov.au/en/tourism-statistics/international-tourism-results" target="_blank">
+          TRA – International tourism results
+        </a>
+      </p>
+
+      <p>
+        <a href="https://www.tra.gov.au/content/dam/austrade-assets/global/wip/tra/documents/international-visitor-survey-results-december-quarter-2025.pdf" target="_blank">
+          TRA – International Visitor Survey, Dec 2025
+        </a>
+      </p>
+
+      <p>
+        <a href="https://www.abs.gov.au/statistics/industry/tourism-and-transport/overseas-arrivals-and-departures-australia/latest-release" target="_blank">
+          ABS – Overseas Arrivals and Departures
+        </a>
+      </p>
+
+      <p>
+        <a href="https://github.com/rowanhogan/australian-states/blob/master/states.geojson" target="_blank">
+          Australian States GeoJSON
+        </a>
+      </p>
+
+      <p>
+        <a href="https://www.npmjs.com/package/world-atlas" target="_blank">
+          World Atlas TopoJSON
+        </a>
+      </p>
+    </div>
+
+    <div>
+      <h4>Authorship</h4>
+      <p>Created by Chuanyuan Gao</p>
+      <p>FIT2179 Data Visualisation 2</p>
+      <p>Monash University | 2026</p>
+
+      <h4 class="footer-subheading">AI acknowledgement</h4>
+      <p>
+        Generative AI was used to support planning, wording refinement, code debugging
+        and visual design suggestions. Final design decisions, data selection and webpage
+        editing were completed by the author.
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+  </main>
+
+  <script src="section1.js"></script>
+  <script src="section2.js"></script>
+  <script src="section3.js"></script>
+  <script src="section4.js"></script>
+  <script src="section5.js"></script>
+</body>
+
+</html>

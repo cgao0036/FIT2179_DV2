@@ -21,7 +21,7 @@ const visitorStateMapSpec = {
       "lookup": "state",
       "from": {
         "data": {
-          "url": "./data/international_state_2025.csv",
+          "url": "./international_state_2025.csv",
           "format": {
             "type": "csv",
             "parse": {
@@ -119,7 +119,7 @@ const visitorStateBarSpec = {
   "height": 360,
 
   "data": {
-    "url": "./data/international_state_2025.csv",
+    "url": "./international_state_2025.csv",
     "format": {
       "type": "csv",
       "parse": {
@@ -236,7 +236,7 @@ const topRegionsDotSpec = {
   "height": 560,
 
   "data": {
-    "url": "./data/top_regions_2025.csv",
+    "url": "./top_regions_2025.csv",
     "format": {
       "type": "csv",
       "parse": {

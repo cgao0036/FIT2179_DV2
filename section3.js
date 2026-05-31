@@ -21,7 +21,7 @@ const spendStateMapSpec = {
       "lookup": "state",
       "from": {
         "data": {
-          "url": "./data/international_state_2025.csv",
+          "url": "./international_state_2025.csv",
           "format": {
             "type": "csv",
             "parse": {
@@ -118,7 +118,7 @@ const visitorsSpendScatterSpec = {
   "height": 430,
 
   "data": {
-    "url": "./data/international_state_2025.csv",
+    "url": "./international_state_2025.csv",
     "format": {
       "type": "csv",
       "parse": {
@@ -277,7 +277,7 @@ const spendPerTripBarSpec = {
   "height": 360,
 
   "data": {
-    "url": "./data/international_state_2025.csv",
+    "url": "./international_state_2025.csv",
     "format": {
       "type": "csv",
       "parse": {

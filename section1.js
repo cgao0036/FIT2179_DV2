@@ -4,7 +4,7 @@ const monthlyArrivalsSpec = {
   "width": 900,
   "height": 330,
   "data": {
-    "url": "./data/monthly_arrivals_abs.csv",
+    "url": "./monthly_arrivals_abs.csv",
     "format": {
       "type": "csv",
       "parse": {
@@ -125,7 +125,7 @@ const indexedRecoverySpec = {
   "width": 900,
   "height": 330,
   "data": {
-    "url": "./data/monthly_arrivals_abs.csv",
+    "url": "./monthly_arrivals_abs.csv",
     "format": {
       "type": "csv",
       "parse": {

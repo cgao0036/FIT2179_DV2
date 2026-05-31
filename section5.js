@@ -5,7 +5,7 @@ const monthlyCountryHeatmapSpec = {
   "height": 360,
 
   "data": {
-    "url": "./data/monthly_arrivals_abs.csv",
+    "url": "./monthly_arrivals_abs.csv",
     "format": {
       "type": "csv",
       "parse": {
@@ -122,7 +122,7 @@ const countryRecoverySmallMultiplesSpec = {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
 
   "data": {
-    "url": "./data/monthly_arrivals_abs.csv",
+    "url": "./monthly_arrivals_abs.csv",
     "format": {
       "type": "csv",
       "parse": {

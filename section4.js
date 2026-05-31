@@ -50,7 +50,7 @@ const sourceCountryMapSpec = {
     // Flow lines
     {
       "data": {
-        "url": "./data/source_country_points_2025.csv",
+        "url": "./source_country_points_2025.csv",
         "format": {
           "type": "csv",
           "parse": {
@@ -132,7 +132,7 @@ const sourceCountryMapSpec = {
     // Source country points
     {
       "data": {
-        "url": "./data/source_country_points_2025.csv",
+        "url": "./source_country_points_2025.csv",
         "format": {
           "type": "csv",
           "parse": {
@@ -330,7 +330,7 @@ const sourceCountryBubbleSpec = {
   "height": 430,
 
   "data": {
-    "url": "./data/source_country_points_2025.csv",
+    "url": "./source_country_points_2025.csv",
     "format": {
       "type": "csv",
       "parse": {
@@ -470,7 +470,7 @@ const sourceCountryRankShiftSpec = {
   "height": 460,
 
   "data": {
-    "url": "./data/source_country_points_2025.csv",
+    "url": "./source_country_points_2025.csv",
     "format": {
       "type": "csv",
       "parse": {
